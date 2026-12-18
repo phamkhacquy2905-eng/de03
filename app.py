@@ -3,7 +3,7 @@ import os
 import sqlite3
 import tempfile
 import time
-from flask import Flask
+from flask import Flask, redirect, request
 
 app = Flask(__name__)
 
@@ -121,12 +121,37 @@ def index():
             "<h1>Quan ly User (Table: user)</h1>"
             "<p>Sinh vien: Pham Khac Quy - DH52301662</p>"
             f"<p style='color:green'>Ket noi database thanh cong: {html.escape(db_label)}</p>"
+            "<form method='post' action='/add' style='margin:12px 0;'>"
+            "<input type='text' name='name' placeholder='Nhap ten user moi' required "
+            "style='padding:6px 10px;width:240px;'> "
+            "<button type='submit' style='padding:6px 14px;'>Them user</button>"
+            "</form>"
             "<table><thead><tr><th>ID</th><th>Name</th></tr></thead>"
             f"<tbody>{rows}</tbody></table>"
             "</body></html>"
         )
     except Exception as exc:
         return f"<p style='color:red'>Loi ket noi DB: {html.escape(str(exc))}</p>", 500
+
+
+@app.route("/add", methods=["POST"])
+def add_user():
+    name = request.form.get("name", "").strip()
+    if name:
+        init_db()
+        conn = get_connection()
+        try:
+            if use_mysql():
+                with conn.cursor() as cur:
+                    cur.execute("INSERT INTO `user` (name) VALUES (%s)", (name,))
+                conn.commit()
+            else:
+                cur = conn.cursor()
+                cur.execute('INSERT INTO "user" (name) VALUES (?)', (name,))
+                conn.commit()
+        finally:
+            conn.close()
+    return redirect("/")
 
 
 if __name__ == "__main__":
