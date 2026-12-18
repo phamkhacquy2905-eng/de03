@@ -118,7 +118,7 @@ def index():
             "th,td{border:1px solid #ccc;padding:8px 12px;text-align:left;}"
             "th{background:#f2f2f2;}"
             "</style></head><body>"
-            "<h1>Quan ly User (Table: user)</h1>"
+            "<h1>Quan ly User (Table: user) - Xin chào</h1>"
             "<p>Sinh vien: Pham Khac Quy - DH52301662</p>"
             f"<p style='color:green'>Ket noi database thanh cong: {html.escape(db_label)}</p>"
             "<form method='post' action='/add' style='margin:12px 0;'>"
